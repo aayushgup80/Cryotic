@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080d16">
+  <title>Cryotic — Endpoint Security</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="Cryotic home">
+        <span class="brand-mark"><span></span><span></span><span></span></span>
+        <span class="brand-copy"><strong>CRYOTIC</strong><small>ENDPOINT DEFENSE</small></span>
+      </a>
+
+      <div class="workspace-label">WORKSPACE</div>
+      <nav class="nav-list" aria-label="Main navigation">
+        <button class="nav-item active" data-page="overview"><span class="nav-icon">◫</span><span>Overview</span><span class="nav-shortcut">01</span></button>
+        <button class="nav-item" data-page="firewall"><span class="nav-icon">⛨</span><span>Firewall</span><span class="nav-count good">ON</span></button>
+        <button class="nav-item" data-page="processes"><span class="nav-icon">⌘</span><span>Processes</span></button>
+        <button class="nav-item" data-page="detection"><span class="nav-icon">⌁</span><span>Threat detection</span></button>
+        <button class="nav-item" data-page="alerts"><span class="nav-icon">◉</span><span>Alerts</span><span class="nav-count">3</span></button>
+        <button class="nav-item" data-page="activity"><span class="nav-icon">▤</span><span>Activity logs</span></button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="workspace-label">SYSTEM</div>
+        <button class="nav-item" data-page="settings"><span class="nav-icon">⚙</span><span>Settings</span></button>
+        <div class="agent-card">
+          <div class="agent-head"><span class="pulse-dot"></span><span>LOCAL AGENT</span><span class="agent-state">PREVIEW</span></div>
+          <strong>Not connected</strong>
+          <p>The interface is running in preview mode. Live telemetry will appear after backend integration.</p>
+        </div>
+        <div class="profile-row">
+          <div class="avatar">C</div>
+          <div class="profile-text"><strong>Cryotic</strong><small>Local workspace</small></div>
+          <span class="profile-menu">•••</span>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" aria-label="Toggle menu">☰</button>
+        <div class="breadcrumbs"><span>Workspace</span><span class="crumb-sep">/</span><strong id="breadcrumbCurrent">Overview</strong></div>
+        <div class="topbar-actions">
+          <div class="system-pill"><span class="pulse-dot"></span> LOCAL PREVIEW</div>
+          <button class="icon-button" title="Notifications" id="notificationButton">♧<i class="notification-indicator"></i></button>
+          <div class="topbar-divider"></div>
+          <div class="user-chip"><div class="avatar small">C</div><span>Administrator</span><span class="chevron">⌄</span></div>
+        </div>
+      </header>
+
+      <div class="page-content">
+        <section class="page-view active" id="page-overview">
+          <div class="page-heading">
+            <div><div class="eyebrow"><span class="eyebrow-line"></span> SECURITY OVERVIEW</div><h1>Good to see you<span class="accent">.</span></h1><p class="page-subtitle">Here's what's happening across your endpoint.</p></div>
+            <div class="heading-right"><div class="date-label" id="currentDate">MONDAY, 01 JANUARY</div><button class="button button-quiet" id="refreshButton"><span>↻</span> Refresh view</button></div>
+          </div>
+
+          <div class="preview-banner"><span class="preview-icon">ⓘ</span><div><strong>Preview environment</strong><span>Dashboard values are illustrative placeholders. Connect the Cryotic Java agent to display live system data.</span></div><span class="preview-tag">DEMO DATA</span></div>
+
+          <div class="metric-grid">
+            <article class="metric-card">
+              <div class="metric-top"><span class="metric-label">PROTECTION STATUS</span><span class="metric-icon cyan">⛨</span></div>
+              <div class="metric-main"><strong class="metric-value">Active</strong><span class="status-badge status-preview"><i></i> Preview</span></div>
+              <div class="metric-foot"><span class="muted">Agent connection</span><span class="metric-note">Awaiting setup</span></div>
+            </article>
+            <article class="metric-card">
+              <div class="metric-top"><span class="metric-label">FIREWALL PROFILES</span><span class="metric-icon green">◈</span></div>
+              <div class="metric-main"><strong class="metric-value">3<span class="metric-unit">/3</span></strong><span class="status-badge status-good"><i></i> Enabled</span></div>
+              <div class="metric-foot"><span class="muted">Domain · Private · Public</span><span class="metric-note">Sample state</span></div>
+            </article>
+            <article class="metric-card">
+              <div class="metric-top"><span class="metric-label">MONITORED PROCESSES</span><span class="metric-icon violet">⌘</span></div>
+              <div class="metric-main"><strong class="metric-value">128</strong><span class="metric-change">+12 <span>today</span></span></div>
+              <div class="metric-foot"><span class="muted">Currently running</span><span class="metric-note">Sample state</span></div>
+            </article>
+            <article class="metric-card">
+              <div class="metric-top"><span class="metric-label">OPEN ALERTS</span><span class="metric-icon amber">⚑</span></div>
+              <div class="metric-main"><strong class="metric-value">03</strong><span class="status-badge status-warn"><i></i> Needs review</span></div>
+              <div class="metric-foot"><span class="muted">Across all severities</span><span class="metric-note">Sample state</span></div>
+            </article>
+          </div>
+
+          <div class="content-grid">
+            <article class="panel activity-panel">
+              <div class="panel-header"><div><div class="panel-kicker">TELEMETRY</div><h2>Security activity</h2><p>Event volume over the last 24 hours</p></div><div class="select-wrap"><select id="chartRange" aria-label="Chart time range"><option>Last 24 hours</option><option>Last 7 days</option></select></div></div>
+              <div class="chart-legend"><span><i class="legend-dot cyan-dot"></i> Events scanned</span><span><i class="legend-dot violet-dot"></i> Flagged events</span></div>
+              <div class="chart-wrap">
+                <div class="chart-y-labels"><span>160</span><span>120</span><span>80</span><span>40</span><span>0</span></div>
+                <svg class="activity-chart" viewBox="0 0 720 220" preserveAspectRatio="none" role="img" aria-label="Illustrative security activity chart">
+                  <defs><linearGradient id="areaFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#38d9ef" stop-opacity=".22"/><stop offset="100%" stop-color="#38d9ef" stop-opacity="0"/></linearGradient></defs>
+                  <g class="chart-grid"><path d="M0 12H720 M0 58H720 M0 104H720 M0 150H720 M0 196H720"/></g>
+                  <path class="chart-area" d="M0 166 C35 155 45 132 80 139 S128 158 160 120 S214 94 240 113 S290 143 320 102 S372 70 400 88 S450 127 480 84 S530 54 560 72 S610 100 640 50 S690 43 720 28 L720 196 L0 196Z"/>
+                  <path class="chart-line" d="M0 166 C35 155 45 132 80 139 S128 158 160 120 S214 94 240 113 S290 143 320 102 S372 70 400 88 S450 127 480 84 S530 54 560 72 S610 100 640 50 S690 43 720 28"/>
+                  <path class="chart-line secondary-line" d="M0 190 C35 185 45 190 80 178 S128 188 160 177 S214 181 240 169 S290 181 320 165 S372 175 400 158 S450 177 480 151 S530 170 560 155 S610 172 640 142 S690 158 720 137"/>
+                  <circle class="chart-point" cx="640" cy="50" r="4"/>
+                </svg>
+                <div class="chart-x-labels"><span>00:00</span><span>04:00</span><span>08:00</span><span>12:00</span><span>16:00</span><span>20:00</span><span>NOW</span></div>
+              </div>
+              <div class="chart-footnote"><span class="chart-live-dot"></span> Illustrative telemetry · Not connected to live endpoint data</div>
+            </article>
+
+            <article class="panel posture-panel">
+              <div class="panel-header"><div><div class="panel-kicker">POSTURE</div><h2>Protection coverage</h2><p>Current preview configuration</p></div><span class="more-button">•••</span></div>
+              <div class="score-wrap"><div class="score-ring"><div class="score-inner"><strong>87</strong><span> / 100</span></div></div><div class="score-copy"><strong>Good baseline</strong><span>Illustrative score</span></div></div>
+              <div class="coverage-list">
+                <div class="coverage-row"><span>Firewall</span><div class="coverage-track"><i style="width:100%"></i></div><strong>100%</strong></div>
+                <div class="coverage-row"><span>Process monitor</span><div class="coverage-track"><i style="width:82%"></i></div><strong>82%</strong></div>
+                <div class="coverage-row"><span>Threat detection</span><div class="coverage-track"><i style="width:75%"></i></div><strong>75%</strong></div>
+                <div class="coverage-row"><span>Event logging</span><div class="coverage-track"><i style="width:91%"></i></div><strong>91%</strong></div>
+              </div>
+              <div class="panel-foot">Coverage values are design placeholders.</div>
+            </article>
+          </div>
+
+          <div class="bottom-grid">
+            <article class="panel table-panel">
+              <div class="panel-header"><div><div class="panel-kicker">SYSTEM ACTIVITY</div><h2>Recent process events</h2><p>Latest activity detected on this endpoint</p></div><button class="text-button" data-go="processes">View all <span>↗</span></button></div>
+              <div class="table-scroll"><table><thead><tr><th>PROCESS</th><th>PID</th><th>STARTED</th><th>STATUS</th><th></th></tr></thead><tbody>
+                <tr><td><span class="process-cell"><span class="app-icon app-blue">W</span><span><strong>Windows Explorer</strong><small>explorer.exe</small></span></span></td><td class="mono">4820</td><td>Just now</td><td><span class="table-status status-running">Running</span></td><td class="row-arrow">›</td></tr>
+                <tr><td><span class="process-cell"><span class="app-icon app-purple">C</span><span><strong>Code</strong><small>Code.exe</small></span></span></td><td class="mono">9136</td><td>4 min ago</td><td><span class="table-status status-running">Running</span></td><td class="row-arrow">›</td></tr>
+                <tr><td><span class="process-cell"><span class="app-icon app-green">S</span><span><strong>Service Host</strong><small>svchost.exe</small></span></span></td><td class="mono">1184</td><td>12 min ago</td><td><span class="table-status status-running">Running</span></td><td class="row-arrow">›</td></tr>
+                <tr><td><span class="process-cell"><span class="app-icon app-orange">P</span><span><strong>PowerShell</strong><small>powershell.exe</small></span></span></td><td class="mono">7448</td><td>18 min ago</td><td><span class="table-status status-review">Review</span></td><td class="row-arrow">›</td></tr>
+              </tbody></table></div>
+            </article>
+
+            <article class="panel alerts-panel">
+              <div class="panel-header"><div><div class="panel-kicker">ATTENTION REQUIRED</div><h2>Recent alerts</h2><p>Items that may need your attention</p></div><button class="text-button" data-go="alerts">View all <span>↗</span></button></div>
+              <div class="alert-list">
+                <div class="alert-item"><span class="severity-mark severity-high"></span><div class="alert-content"><strong>Unusual process activity</strong><span>PowerShell · 18 minutes ago</span></div><span class="severity-label high-text">HIGH</span></div>
+                <div class="alert-item"><span class="severity-mark severity-medium"></span><div class="alert-content"><strong>New outbound connection</strong><span>Unknown endpoint · 42 minutes ago</span></div><span class="severity-label medium-text">MEDIUM</span></div>
+                <div class="alert-item"><span class="severity-mark severity-low"></span><div class="alert-content"><strong>Policy configuration changed</strong><span>Firewall profile · 2 hours ago</span></div><span class="severity-label low-text">LOW</span></div>
+              </div>
+              <div class="alerts-foot"><span class="pulse-dot amber-dot"></span> 3 sample alerts awaiting review</div>
+            </article>
+          </div>
+          <footer class="page-footer"><span>CRYOTIC SECURITY <span class="footer-dot">•</span> UI PREVIEW BUILD</span><span>DESIGNED FOR LOCAL-FIRST PROTECTION</span></footer>
+        </section>
+
+        <section class="page-view" id="page-firewall">
+          <div class="page-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> NETWORK DEFENSE</div><h1>Firewall<span class="accent">.</span></h1><p class="page-subtitle">Visibility into your Windows Firewall posture and policies.</p></div><span class="page-chip">PREVIEW DATA</span></div>
+          <div class="preview-banner"><span class="preview-icon">ⓘ</span><div><strong>Read-only preview</strong><span>Firewall cards and rules shown here are illustrative. No system settings can be changed from this screen.</span></div></div>
+          <div class="metric-grid three">
+            <article class="metric-card"><div class="metric-top"><span class="metric-label">DOMAIN PROFILE</span><span class="metric-icon green">◈</span></div><div class="metric-main"><strong class="metric-value">Enabled</strong><span class="status-badge status-good"><i></i> Protected</span></div><div class="metric-foot"><span class="muted">Managed networks</span><span class="metric-note">Sample state</span></div></article>
+            <article class="metric-card"><div class="metric-top"><span class="metric-label">PRIVATE PROFILE</span><span class="metric-icon green">◈</span></div><div class="metric-main"><strong class="metric-value">Enabled</strong><span class="status-badge status-good"><i></i> Protected</span></div><div class="metric-foot"><span class="muted">Trusted networks</span><span class="metric-note">Sample state</span></div></article>
+            <article class="metric-card"><div class="metric-top"><span class="metric-label">PUBLIC PROFILE</span><span class="metric-icon green">◈</span></div><div class="metric-main"><strong class="metric-value">Enabled</strong><span class="status-badge status-good"><i></i> Protected</span></div><div class="metric-foot"><span class="muted">Public networks</span><span class="metric-note">Sample state</span></div></article>
+          </div>
+          <article class="panel table-panel standalone-panel"><div class="panel-header"><div><div class="panel-kicker">POLICY INVENTORY</div><h2>Firewall rules</h2><p>Example rules to establish the table layout</p></div><div class="table-tools"><div class="search-box"><span>⌕</span><input id="ruleSearch" placeholder="Search rules..." aria-label="Search firewall rules"></div><button class="button button-quiet" id="exportRules">↓ Export</button></div></div>
+            <div class="table-scroll"><table id="rulesTable"><thead><tr><th>RULE NAME</th><th>DIRECTION</th><th>ACTION</th><th>PROFILE</th><th>STATE</th></tr></thead><tbody>
+              <tr><td><strong>Core Networking - DNS</strong><small class="table-sub">Windows system policy</small></td><td>Outbound</td><td><span class="action-pill allow">Allow</span></td><td>All</td><td><span class="table-status status-running">Enabled</span></td></tr>
+              <tr><td><strong>File and Printer Sharing</strong><small class="table-sub">Local network access</small></td><td>Inbound</td><td><span class="action-pill allow">Allow</span></td><td>Private</td><td><span class="table-status status-running">Enabled</span></td></tr>
+              <tr><td><strong>Remote Assistance</strong><small class="table-sub">Remote support policy</small></td><td>Inbound</td><td><span class="action-pill block">Block</span></td><td>Public</td><td><span class="table-status status-running">Enabled</span></td></tr>
+              <tr><td><strong>Core Networking - DHCP</strong><small class="table-sub">Windows system policy</small></td><td>Outbound</td><td><span class="action-pill allow">Allow</span></td><td>All</td><td><span class="table-status status-disabled">Disabled</span></td></tr>
+            </tbody></table></div><div class="table-bottom"><span>Showing 4 illustrative rules</span><span>Live rule enumeration will be connected later</span></div>
+          </article>
+          <footer class="page-footer"><span>CRYOTIC SECURITY <span class="footer-dot">•</span> UI PREVIEW BUILD</span><span>READ-ONLY CONCEPT</span></footer>
+        </section>
+
+        <section class="page-view" id="page-processes">
+          <div class="page-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> ENDPOINT VISIBILITY</div><h1>Processes<span class="accent">.</span></h1><p class="page-subtitle">A unified view of activity across the endpoint.</p></div><span class="page-chip">SAMPLE INVENTORY</span></div>
+          <div class="preview-banner"><span class="preview-icon">ⓘ</span><div><strong>Sample process inventory</strong><span>Process details are placeholders. Live process collection and risk scoring will be added later.</span></div></div>
+          <div class="metric-grid three"><article class="metric-card"><div class="metric-top"><span class="metric-label">RUNNING PROCESSES</span><span class="metric-icon cyan">⌘</span></div><div class="metric-main"><strong class="metric-value">128</strong></div><div class="metric-foot"><span class="muted">Current process count</span></div></article><article class="metric-card"><div class="metric-top"><span class="metric-label">NEW TODAY</span><span class="metric-icon violet">↗</span></div><div class="metric-main"><strong class="metric-value">12</strong></div><div class="metric-foot"><span class="muted">Started in this session</span></div></article><article class="metric-card"><div class="metric-top"><span class="metric-label">FLAGGED FOR REVIEW</span><span class="metric-icon amber">⚑</span></div><div class="metric-main"><strong class="metric-value">02</strong></div><div class="metric-foot"><span class="muted">Requires investigation</span></div></article></div>
+          <article class="panel table-panel standalone-panel"><div class="panel-header"><div><div class="panel-kicker">PROCESS INVENTORY</div><h2>Running processes</h2><p>Illustrative process list</p></div><div class="table-tools"><div class="search-box"><span>⌕</span><input id="processSearch" placeholder="Search processes..." aria-label="Search processes"></div><select class="filter-select" id="processFilter"><option value="all">All processes</option><option value="running">Running</option><option value="review">Needs review</option></select></div></div>
+            <div class="table-scroll"><table id="processTable"><thead><tr><th>PROCESS</th><th>PID</th><th>CPU</th><th>MEMORY</th><th>STARTED</th><th>STATUS</th></tr></thead><tbody>
+              <tr><td><span class="process-cell"><span class="app-icon app-blue">W</span><span><strong>Windows Explorer</strong><small>explorer.exe</small></span></span></td><td class="mono">4820</td><td>1.2%</td><td>84 MB</td><td>Just now</td><td><span class="table-status status-running">Running</span></td></tr>
+              <tr><td><span class="process-cell"><span class="app-icon app-purple">C</span><span><strong>Visual Studio Code</strong><small>Code.exe</small></span></span></td><td class="mono">9136</td><td>3.8%</td><td>412 MB</td><td>4 min ago</td><td><span class="table-status status-running">Running</span></td></tr>
+              <tr><td><span class="process-cell"><span class="app-icon app-green">S</span><span><strong>Service Host</strong><small>svchost.exe</small></span></span></td><td class="mono">1184</td><td>0.2%</td><td>24 MB</td><td>12 min ago</td><td><span class="table-status status-running">Running</span></td></tr>
+              <tr><td><span class="process-cell"><span class="app-icon app-orange">P</span><span><strong>PowerShell</strong><small>powershell.exe</small></span></span></td><td class="mono">7448</td><td>0.8%</td><td>62 MB</td><td>18 min ago</td><td><span class="table-status status-review">Review</span></td></tr>
+              <tr><td><span class="process-cell"><span class="app-icon app-blue">E</span><span><strong>Microsoft Edge</strong><small>msedge.exe</small></span></span></td><td class="mono">6632</td><td>5.1%</td><td>628 MB</td><td>26 min ago</td><td><span class="table-status status-running">Running</span></td></tr>
+            </tbody></table></div><div class="table-bottom"><span>Showing 5 sample processes</span><span>Process actions are not available in preview</span></div>
+          </article>
+          <footer class="page-footer"><span>CRYOTIC SECURITY <span class="footer-dot">•</span> UI PREVIEW BUILD</span><span>PROCESS MONITORING CONCEPT</span></footer>
+        </section>
+
+        <section class="page-view" id="page-detection">
+          <div class="page-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> BEHAVIOURAL ANALYSIS</div><h1>Threat detection<span class="accent">.</span></h1><p class="page-subtitle">Understand signals, context and potential endpoint risks.</p></div><span class="page-chip">CONCEPT VIEW</span></div>
+          <div class="preview-banner"><span class="preview-icon">ⓘ</span><div><strong>Detection engine not connected</strong><span>This page previews the planned detection workflow. No behaviour is currently being analysed.</span></div></div>
+          <div class="detection-grid"><article class="panel detection-card"><span class="metric-icon violet">⌁</span><h2>Behaviour analysis</h2><p>Correlate process activity, network behaviour and system events to surface unusual patterns.</p><span class="coming-soon">PLANNED MODULE</span></article><article class="panel detection-card"><span class="metric-icon cyan">◇</span><h2>Rule-based detection</h2><p>Apply transparent, explainable rules with severity levels and clear evidence for each finding.</p><span class="coming-soon">PLANNED MODULE</span></article><article class="panel detection-card"><span class="metric-icon amber">✳</span><h2>AI analyst</h2><p>Summarise event context and explain why a signal may deserve investigation.</p><span class="coming-soon">PLANNED MODULE</span></article></div>
+          <article class="panel empty-state"><div class="empty-graphic"><span>⌁</span><i></i><b></b></div><h2>Detection engine is waiting</h2><p>Once event collection and detection rules are connected, findings will appear here.</p><span class="status-badge status-preview"><i></i> Not connected</span></article>
+          <footer class="page-footer"><span>CRYOTIC SECURITY <span class="footer-dot">•</span> UI PREVIEW BUILD</span><span>EXPLAINABLE DETECTION BY DESIGN</span></footer>
+        </section>
+
+        <section class="page-view" id="page-alerts">
+          <div class="page-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> INCIDENT CENTER</div><h1>Alerts<span class="accent">.</span></h1><p class="page-subtitle">A focused queue for security findings that need attention.</p></div><span class="page-chip">3 SAMPLE ALERTS</span></div>
+          <div class="preview-banner"><span class="preview-icon">ⓘ</span><div><strong>Illustrative alerts</strong><span>These entries demonstrate the alert layout only. They are not findings from your computer.</span></div></div>
+          <article class="panel table-panel standalone-panel"><div class="panel-header"><div><div class="panel-kicker">ALERT QUEUE</div><h2>All alerts</h2><p>Prioritised by illustrative severity</p></div><select class="filter-select" id="alertFilter"><option value="all">All severities</option><option value="high">High</option><option value="medium">Medium</option><option value="low">Low</option></select></div>
+            <div class="alert-queue" id="alertQueue">
+              <div class="queue-alert" data-severity="high"><span class="severity-mark severity-high"></span><div class="queue-alert-main"><div><strong>Unusual process activity</strong><span class="severity-label high-text">HIGH</span></div><p>PowerShell launched with an uncommon parent process in this sample scenario.</p><small>PROCESS BEHAVIOUR <span>•</span> 18 MIN AGO <span>•</span> REF CY-1042</small></div><span class="queue-chevron">›</span></div>
+              <div class="queue-alert" data-severity="medium"><span class="severity-mark severity-medium"></span><div class="queue-alert-main"><div><strong>New outbound connection</strong><span class="severity-label medium-text">MEDIUM</span></div><p>A process initiated a connection to an endpoint not seen in the sample baseline.</p><small>NETWORK ACTIVITY <span>•</span> 42 MIN AGO <span>•</span> REF CY-1041</small></div><span class="queue-chevron">›</span></div>
+              <div class="queue-alert" data-severity="low"><span class="severity-mark severity-low"></span><div class="queue-alert-main"><div><strong>Policy configuration changed</strong><span class="severity-label low-text">LOW</span></div><p>A firewall profile configuration was updated in this sample scenario.</p><small>FIREWALL POLICY <span>•</span> 2 HOURS AGO <span>•</span> REF CY-1039</small></div><span class="queue-chevron">›</span></div>
+            </div>
+          </article>
+          <footer class="page-footer"><span>CRYOTIC SECURITY <span class="footer-dot">•</span> UI PREVIEW BUILD</span><span>ALERT TRIAGE CONCEPT</span></footer>
+        </section>
+
+        <section class="page-view" id="page-activity">
+          <div class="page-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> AUDIT TRAIL</div><h1>Activity logs<span class="accent">.</span></h1><p class="page-subtitle">A chronological record of endpoint events and actions.</p></div><span class="page-chip">DEMO ENTRIES</span></div>
+          <div class="preview-banner"><span class="preview-icon">ⓘ</span><div><strong>Log stream not connected</strong><span>Entries below are sample records used to preview the activity timeline.</span></div></div>
+          <article class="panel table-panel standalone-panel"><div class="panel-header"><div><div class="panel-kicker">EVENT HISTORY</div><h2>Recent activity</h2><p>Chronological sample records</p></div><div class="table-tools"><div class="search-box"><span>⌕</span><input id="logSearch" placeholder="Search activity..." aria-label="Search activity"></div><button class="button button-quiet" id="exportLogs">↓ Export logs</button></div></div>
+            <div class="table-scroll"><table id="logTable"><thead><tr><th>TIME</th><th>EVENT</th><th>CATEGORY</th><th>DETAILS</th><th>RESULT</th></tr></thead><tbody>
+              <tr><td class="mono">14:32:08</td><td><strong>Process started</strong></td><td>Process</td><td>explorer.exe · PID 4820</td><td><span class="table-status status-running">Recorded</span></td></tr>
+              <tr><td class="mono">14:28:41</td><td><strong>Process started</strong></td><td>Process</td><td>Code.exe · PID 9136</td><td><span class="table-status status-running">Recorded</span></td></tr>
+              <tr><td class="mono">14:16:12</td><td><strong>Firewall profile checked</strong></td><td>Firewall</td><td>Private profile · Enabled</td><td><span class="table-status status-running">Recorded</span></td></tr>
+              <tr><td class="mono">13:58:27</td><td><strong>Alert generated</strong></td><td>Detection</td><td>Unusual process activity</td><td><span class="table-status status-review">Review</span></td></tr>
+              <tr><td class="mono">13:42:03</td><td><strong>Agent initialised</strong></td><td>System</td><td>Preview session started</td><td><span class="table-status status-running">Recorded</span></td></tr>
+            </tbody></table></div><div class="table-bottom"><span>5 sample events</span><span>Retention policy will be configured later</span></div></article>
+          <footer class="page-footer"><span>CRYOTIC SECURITY <span class="footer-dot">•</span> UI PREVIEW BUILD</span><span>AUDITABILITY FIRST</span></footer>
+        </section>
+
+        <section class="page-view" id="page-settings">
+          <div class="page-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> CONFIGURATION</div><h1>Settings<span class="accent">.</span></h1><p class="page-subtitle">Manage the Cryotic workspace and application preferences.</p></div><span class="page-chip">PREVIEW</span></div>
+          <div class="settings-layout"><div class="settings-nav"><button class="settings-tab active" data-setting="general">General</button><button class="settings-tab" data-setting="appearance">Appearance</button><button class="settings-tab" data-setting="notifications">Notifications</button><button class="settings-tab" data-setting="about">About Cryotic</button></div>
+            <div class="settings-content">
+              <div class="settings-section active" id="setting-general"><div class="settings-title"><h2>General</h2><p>Core workspace preferences.</p></div><div class="setting-row"><div><strong>Workspace name</strong><span>Label shown in the Cryotic interface.</span></div><input class="settings-input" value="Local workspace"></div><div class="setting-row"><div><strong>Preview mode</strong><span>Show sample values until the backend is connected.</span></div><span class="status-badge status-preview"><i></i> Enabled</span></div><div class="setting-row"><div><strong>Agent connection</strong><span>Local Java agent connection status.</span></div><span class="table-status status-disabled">Not connected</span></div></div>
+              <div class="settings-section" id="setting-appearance"><div class="settings-title"><h2>Appearance</h2><p>Visual preferences for the dashboard.</p></div><div class="setting-row"><div><strong>Theme</strong><span>Choose the dashboard appearance.</span></div><span class="status-badge status-good">Dark neon</span></div><div class="setting-row"><div><strong>Accent colour</strong><span>Primary interface highlight.</span></div><span class="accent-swatch"></span></div></div>
+              <div class="settings-section" id="setting-notifications"><div class="settings-title"><h2>Notifications</h2><p>Notification preferences will be connected later.</p></div><div class="setting-row"><div><strong>Critical alerts</strong><span>High severity alert notifications.</span></div><span class="table-status status-disabled">Not configured</span></div><div class="setting-row"><div><strong>Desktop notifications</strong><span>Local operating system notifications.</span></div><span class="table-status status-disabled">Not configured</span></div></div>
+              <div class="settings-section" id="setting-about"><div class="settings-title"><h2>About Cryotic</h2><p>Project information.</p></div><div class="about-brand"><span class="brand-mark"><span></span><span></span><span></span></span><div><strong>CRYOTIC</strong><small>Endpoint Defense</small></div></div><div class="setting-row"><div><strong>Version</strong><span>Early development preview</span></div><span class="mono">0.1.0-preview</span></div><div class="setting-row"><div><strong>Architecture</strong><span>Local-first Java security engine with web interface.</span></div><span class="table-status status-review">In development</span></div></div>
+            </div>
+          </div>
+          <footer class="page-footer"><span>CRYOTIC SECURITY <span class="footer-dot">•</span> UI PREVIEW BUILD</span><span>LOCAL-FIRST BY DESIGN</span></footer>
+        </section>
+      </div>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="js/app.js"></script>
+</body>
+</html>
