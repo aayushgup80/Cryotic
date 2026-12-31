@@ -1,33 +1,40 @@
 
 package com.cryotic.process;
 
-import java.io.IOException;
 import java.time.Duration;
 import java.time.Instant;
-
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
-import java.util.concurrent.Future;
-import java.util.concurrent.ExecutionException;
+import java.util.Objects;
+import java.util.concurrent.*;
 
 public class ProcessSession {
 
     private final Process process;
     private final Instant startedAt;
 
+    private final ExecutorService executor =
+            Executors.newFixedThreadPool(2);
+
+    private final Future<String> outputFuture;
+    private final Future<String> errorFuture;
+
     private ProcessStatus status;
-
-    private Duration additionalWaitUsed;
-
+    private Duration additionalWaitUsed = Duration.ZERO;
     private CommandResult result;
 
-public ProcessSession(Process process) {
-        this.process = process;
+    public ProcessSession(Process process) {
+        this.process = Objects.requireNonNull(process);
         this.startedAt = Instant.now();
         this.status = ProcessStatus.RUNNING;
-        this.additionalWaitUsed = Duration.ZERO;
-        this.result = null;
+
+        outputFuture = executor.submit(
+                () -> StreamReader.read(process.getInputStream())
+        );
+
+        errorFuture = executor.submit(
+                () -> StreamReader.read(process.getErrorStream())
+        );
     }
+
     public ProcessStatus getStatus() {
         return status;
     }
@@ -36,63 +43,84 @@ public ProcessSession(Process process) {
         return startedAt;
     }
 
-    public Duration getAdditionalWaitUsed() {
-        return additionalWaitUsed;
-    }
-
-    public CommandResult getResult() {
-        return result;
-    }
-
     public Duration getElapsedTime() {
         return Duration.between(startedAt, Instant.now());
     }
 
-    public Duration getRemainingTime() {
-        return ProcessTimeoutPolicy.getRemainingTime(getElapsedTime());
-    }
-
-    public boolean hasTimedOut() {
-        return getElapsedTime().compareTo(
-                ProcessTimeoutPolicy.INITIAL_TIMEOUT
-        ) >= 0;
+    public Duration getAdditionalWaitUsed() {
+        return additionalWaitUsed;
     }
 
     public boolean isAlive() {
         return process.isAlive();
     }
-    public void terminate() {
+
+    // Wait for a specific duration.
+    public boolean waitFor(Duration duration)
+            throws InterruptedException {
+
+        boolean finished = process.waitFor(
+                duration.toMillis(),
+                TimeUnit.MILLISECONDS
+        );
+
+        if (finished) {
+            status = ProcessStatus.COMPLETED;
+        } else {
+            status = ProcessStatus.WAITING_FOR_USER;
+        }
+
+        return finished;
+    }
+
+    // Grant the user another 30 seconds, capped at 60 seconds total.
+    public Duration grantAdditionalWait() {
+
+        Duration remaining = ProcessTimeoutPolicy.getRemainingTime(
+                getElapsedTime()
+        );
+
+        Duration extension = ProcessTimeoutPolicy.WAIT_EXTENSION;
+
+        if (extension.compareTo(remaining) > 0) {
+            extension = remaining;
+        }
+
+        additionalWaitUsed = additionalWaitUsed.plus(extension);
+        status = ProcessStatus.RUNNING;
+
+        return extension;
+    }
+
+    public void terminate() throws InterruptedException {
         if (process.isAlive()) {
             process.destroy();
-            status = ProcessStatus.TERMINATED;
+
+            if (!process.waitFor(2, TimeUnit.SECONDS)) {
+                process.destroyForcibly();
+                process.waitFor();
+            }
         }
+
+        status = ProcessStatus.TERMINATED;
     }
+
     public CommandResult collectResult()
             throws InterruptedException, ExecutionException {
 
-        ExecutorService executor = Executors.newFixedThreadPool(2);
+        process.waitFor();
 
-        try {
-            Future<String> outputFuture = executor.submit(
-                    () -> StreamReader.read(process.getInputStream())
-            );
+        String output = outputFuture.get();
+        String error = errorFuture.get();
+        int exitCode = process.exitValue();
 
-            Future<String> errorFuture = executor.submit(
-                    () -> StreamReader.read(process.getErrorStream())
-            );
+        result = new CommandResult(output, error, exitCode);
 
-            int exitCode = process.waitFor();
+        executor.shutdown();
+        return result;
+    }
 
-            String output = outputFuture.get();
-            String error = errorFuture.get();
-
-            result = new CommandResult(output, error, exitCode);
-            status = ProcessStatus.COMPLETED;
-
-            return result;
-
-        } finally {
-            executor.shutdownNow();
-        }
+    public CommandResult getResult() {
+        return result;
     }
 }

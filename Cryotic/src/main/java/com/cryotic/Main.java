@@ -1,25 +1,41 @@
 
 package com.cryotic;
-import com.cryotic.process.CommandResult;
-import com.cryotic.process.ProcessSession;
-import com.cryotic.process.WindowsCommandExecutor;
+import com.cryotic.firewall.*;
+import com.cryotic.process.*;
+import com.cryotic.firewall.WindowsFirewallChecker;
 
-import java.io.BufferedReader;
 import java.io.IOException;
-import java.io.InputStreamReader;
 import java.util.List;
+import java.util.concurrent.ExecutionException;
 
 public class Main {
-    public static void main(String[] args) {
+
+    public static void main(String[] args) throws IOException, ExecutionException, InterruptedException {
+
         WindowsCommandExecutor executor = new WindowsCommandExecutor();
 
-        try{
-            ProcessSession session = executor.start(
-                    List.of("cmd.exe", "/c", "echo", "Cryotic is running")
-            );
-            System.out.println("Process started: " + session.isAlive());
-        } catch (IOException e) {
-            System.out.println("Failed to start the process: " + e.getMessage());
+
+        try {
+            WindowsFirewallChecker checker = new WindowsFirewallChecker();
+
+            var status = checker.checkStatus();
+
+            System.out.println("Windows Firewall Status:");
+            System.out.println(status);
+
+        } catch (Exception e) {
+            System.out.println("Firewall check failed: " + e.getMessage());
         }
+
+        WindowsFirewallRuleReader reader = new WindowsFirewallRuleReader();
+
+        var rules = reader.getRules();
+
+        System.out.println("Total firewall rules: " + rules.size());
+
+        rules.stream()
+                .limit(10)
+                .forEach(System.out::println);
+
     }
 }
